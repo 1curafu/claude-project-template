@@ -1,0 +1,9 @@
+# Option A (solo owner, Fitcheck style): keep the working docs local
+docs/
+AGENTS.md
+reports/
+scratch/
+
+# Always
+.env*
+!.env.example
