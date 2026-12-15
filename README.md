@@ -25,6 +25,9 @@ data/ML, or non-code work such as research, writing or design) and the same proc
 
 ## Start a new project
 
+On GitHub: **Use this template** on `1curafu/claude-project-template` (private), clone the new repo, then run the script
+inside it to append profiles and seed memory (it skips files that already exist). Or locally:
+
 ```bash
 ~/Startup/claude-project-template/tools/new-project.sh ~/Startup/MyApp "MyApp" web
 # profile: web | ios | android | backend | library | data | noncode (comma list for several, e.g. web,ios)
