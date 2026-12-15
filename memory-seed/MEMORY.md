@@ -7,3 +7,4 @@
 - [Services off after work](services-off-after-work.md) — stop runners, containers, servers, simulators I started; restore toggles
 - [Say model and effort](say-model-and-effort.md) — recommend model + effort per task; owner decides
 - [Reply language](chat-language.md) — chat in {{OWNER_LANGUAGE}}; code, docs, PRs, tracker in English
+- [Model roster](model-roster.md) — which model for what across Claude, Codex (Astra 6.3, Sol 6.2) and Gemini Neon; owner's ranking wins
