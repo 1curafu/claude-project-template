@@ -42,7 +42,7 @@ fi
 # Fill the placeholders every project has; the rest stay as {{…}} for the first chat. Python, so any character in a name is safe.
 export NAME PROFILES LANG_
 fill() {
-  python3 - "$@" <<'PY'
+  python3 -I - "$@" <<'PY'  # -I: never import from the current folder
 import datetime, os, sys
 e = os.environ
 values = {"PROJECT_NAME": e["NAME"], "PROFILE": e["PROFILES"], "OWNER_LANGUAGE": e["LANG_"], "DATE": datetime.date.today().isoformat(),

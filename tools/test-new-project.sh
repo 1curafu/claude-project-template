@@ -25,6 +25,10 @@ check "a second run changes nothing" '[[ "$before" == "$(cat "$P/AGENTS.md" "$P/
 mkdir -p "$TMP/old"; echo "keep {{DATE}} me" > "$TMP/old/CLAUDE.md"; new "$TMP/old" Old ios
 check "an existing file is left alone" '[[ "$(cat "$TMP/old/CLAUDE.md")" == "keep {{DATE}} me" ]]'
 
+mkdir "$TMP/cwd"; echo 'open("PWNED", "w"); from _datetime import *' > "$TMP/cwd/datetime.py"
+(cd "$TMP/cwd" && new "$TMP/safe" Safe web)
+check "a datetime.py in the current folder is not run" '[[ -f "$TMP/safe/CLAUDE.md" && ! -e "$TMP/cwd/PWNED" ]]'
+
 new "$TMP/bad" Bad webb; code=$?
 check "an unknown profile stops before anything is created" '[[ $code -ne 0 && ! -e "$TMP/bad" ]]'
 
