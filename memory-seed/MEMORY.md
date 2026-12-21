@@ -1,5 +1,5 @@
 - [Chat length rule](chat-length-rule.md) — new chat after a big PR, max 3 small PRs, ~150k growth; never trim quality steps
-- [Quiet progress updates](quiet-progress-updates.md) — one summary per batch; speak only for decisions/blockers
+- [Short progress lines](quiet-progress-updates.md) — one line when a long step starts or the plan changes; full summary at the end
 - [Re-check after a worker](recheck-after-worker.md) — re-run all gates and read the code myself; never trust the report alone
 - [One worker per PR](one-worker-per-pr.md) — Claude + ONE worker; sensitive areas stay with Claude
 - [Ask before Important findings](ask-before-important-findings.md) — fix all findings test-first; ask before Important/Critical
@@ -7,4 +7,4 @@
 - [Services off after work](services-off-after-work.md) — stop runners, containers, servers, simulators I started; restore toggles
 - [Say model and effort](say-model-and-effort.md) — recommend model + effort per task; owner decides
 - [Reply language](chat-language.md) — chat in {{OWNER_LANGUAGE}}; code, docs, PRs, tracker in English
-- [Model roster](model-roster.md) — which model for what across Claude, Codex (Astra 6.3, Sol 6.2) and Gemini Neon; owner's ranking wins
+- [Model roster](model-roster.md) — one worker per plan; versions and ranking only in docs/architecture/model-policy.md

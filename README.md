@@ -21,22 +21,24 @@ data/ML, or non-code work such as research, writing or design) and the same proc
 | `reports/handoff/TEMPLATE.md` | What a worker writes when it stops. |
 | `memory-seed/` | Starting memory notes (feedback rules) and `MEMORY.md` index for `~/.claude/projects/<slug>/memory/`. |
 | `tools/new-project.sh` | Copies the template into a folder, fills the placeholders, seeds memory. |
+| `tools/test-new-project.sh` | Checks the script above in temporary folders; run it after changing the template. |
 | `tools/chat-size.py` | Prints baseline / now / growth of the current Claude Code chat (the chat-length rule). |
 
 ## Start a new project
 
-On GitHub: **Use this template** on `1curafu/claude-project-template` (private), clone the new repo, then run the script
-inside it to append profiles and seed memory (it skips files that already exist). Or locally:
+On GitHub: **Use this template** on `1curafu/claude-project-template`, clone the new repo, then run its own script on itself
+(`tools/new-project.sh . "MyApp" web`): it fills the files in place and seeds memory. Or from a local copy of the template:
 
 ```bash
-~/Startup/claude-project-template/tools/new-project.sh ~/Startup/MyApp "MyApp" web
+tools/new-project.sh ~/Developer/MyApp "MyApp" web
 # profile: web | ios | android | backend | library | data | noncode (comma list for several, e.g. web,ios)
 ```
 
 Then, in the new folder:
 
 1. Fill every `{{…}}` left in `CLAUDE.md` and `AGENTS.md` (`grep -rn '{{' .`).
-2. Decide what is gitignored. Fitcheck keeps `docs/` and `AGENTS.md` local (`.gitignore.example`); a team repo usually commits them.
+2. Decide what is gitignored. Fitcheck keeps `docs/` and `AGENTS.md` local (`.gitignore.example`) and backs them up in a separate
+   private repo; a team repo usually commits them.
 3. Open Claude Code there and send the first message from "First message" below.
 
 ## First message for a new project

@@ -37,8 +37,10 @@ When code conflicts with either file, the code is the source of truth — update
    Before the chat ends, write the state to `docs/STATE.md`, the roadmap line and the memory notes, so the next chat starts
    from files, not from the old transcript. Never cut a quality step to save tokens.
 6. **Language:** reply to the owner in {{OWNER_LANGUAGE}}; code, docs, commits, PRs and the tracker stay in English.
-7. **Quiet progress:** no per-step or restart messages. One summary after a batch of work; speak up mid-way only for
-   decisions, blockers or something important.
+7. **Short progress lines:** one line when a long step starts (a build, e2e, a review) or when something changes the plan; no
+   per-command narration. One full summary at the end. Stop and ask only for a decision the owner must make.
+8. **Local-only docs need a backup.** If `docs/`, `AGENTS.md` or `CLAUDE.md` are gitignored, keep a copy with history in a
+   separate private repo and update it when a piece of work ends; check for keys and private data before the first push.
 
 ## Design fidelity (UI projects; delete this section otherwise)
 
@@ -59,7 +61,7 @@ HTML artifacts; repo docs and PR text stay markdown.
 Before EVERY behaviour-changing PR (not a docs-only or copy-only PR), after the gates and the mutation run, start ONE
 fresh-context reviewer subagent — the author's own review misses what a fresh reader catches:
 
-- **Model:** `model: "opus"`, `effort: "high"`. Its prompt says "do not call advisor".
+- **Model:** `model: "opus"`, `effort: "high"`.
 - **Give it:** the branch diff as a file (`git diff <base>...HEAD`), the spec and plan paths, `AGENTS.md`, `CLAUDE.md`, the
   `docs/architecture/` file for every area the diff touches, the plan's `Ruling:` lines and the boundary producers/consumers to read.
 - **Ask for:** findings ranked Critical / Important / Minor, each with `file:line` and a concrete failure scenario, verified
@@ -70,7 +72,7 @@ fresh-context reviewer subagent — the author's own review misses what a fresh 
 
 ## Workers
 
-Build work goes to ONE worker per PR ({{WORKER_NAME}}: another agent or a separate Sonnet chat) from a task file in
+Build work goes to ONE worker per PR (another agent or a separate Sonnet chat, picked per plan) from a task file in
 `docs/agents/` (template there). The worker replies with a plan first and edits nothing until "go". Claude checks the plan
 against the owner's answers, then **re-runs every gate and reads the code itself** when the worker reports — never trusts the
 report alone — then runs the device pass, the Opus review and the push. Sensitive areas (auth, billing, deletion, migrations,
@@ -97,17 +99,14 @@ Long form: `docs/architecture/model-policy.md`.
 | **Implementation (default)** | Sonnet at effort High (set High explicitly) | Components, services, CRUD, forms, validation, tests, multi-file work, scoped refactors. |
 | **Deep reasoning** | Opus at effort High (set High explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, auth/payment correctness, every pre-PR review. |
 
-**Workers and other vendors** (full roster: `docs/architecture/model-policy.md`): Gemini 4 Neon (Antigravity CLI) = main
-worker for whole branches and an extra reviewer; Codex **Astra 6.3** = Opus 5.5 level or higher (owner, 2026-12-15; not yet compared with 5.6), for
-hard builds and second opinions; Codex **Sol 6.2** = junior, simplest PRs only; a separate Sonnet 5.6 chat = worker without
-sandbox limits; Haiku 5.5 = in-product AI calls only; Fable 5.2 = only with the owner's yes. The Opus review stays mandatory.
+Model versions, other vendors and who is good at what live in ONE place: the roster in `docs/architecture/model-policy.md`.
 
+- **Worker per plan:** each plan proposes one worker from the roster with one honest reason; the owner picks. A separate Sonnet
+  chat at High is the default. The Opus review stays mandatory whoever builds.
 - Before every substantive task, state the recommended model + effort + one honest sentence why, once per task. The owner
   decides; never claim a switch happened unless the owner confirms it. Lead with "switch to X" when the tier changes.
 - Lower effort first, switch model second. Fast mode is not a saving. Extra/Max effort only with the owner's yes for a named task.
 - Subagents only when the owner asks — the standing exception is the pre-PR reviewer. A mechanical subtask runs on `sonnet`.
-- Advisor (if available): only when really needed — before committing to a risky design, when stuck, before calling a
-  behaviour-changing branch done. {{ADVISOR_RULE}}
 
 ---
 

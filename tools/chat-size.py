@@ -4,10 +4,10 @@
 Baseline = context at the chat's first reply; growth = now - baseline (CLAUDE.md, session rule "Chat length").
 Usage: python3 tools/chat-size.py [project folder]   (default: the current folder)
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 folder = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.getcwd())
-slug = folder.replace("/", "-").replace(".", "-")
+slug = re.sub(r"[^A-Za-z0-9]", "-", folder)  # the way Claude Code names the folder
 files = glob.glob(os.path.expanduser(f"~/.claude/projects/{slug}/*.jsonl"))
 if not files:
     sys.exit(f"no Claude Code chats found for {folder}")
