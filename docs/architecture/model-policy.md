@@ -24,7 +24,7 @@ Hard why/how, architecture, debugging       → Opus High
 ## Model roster: which model, for what (owner's experience, 2026-12-15)
 
 Owner experience in this kind of work outranks public benchmarks; update this table when it changes and date the line.
-Names change fast: confirm the current model names before a new project starts. This table is the only place that names versions.
+Names change fast: confirm the current model names before a new project starts. In the template, the README guide repeats the names; `tools/test-new-project.sh` fails when the two differ.
 
 | Vendor / tool | Model | Level (owner's ranking) | Use it for | Do not use it for |
 |---|---|---|---|---|

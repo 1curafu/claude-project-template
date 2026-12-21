@@ -32,6 +32,12 @@ check "a datetime.py in the current folder is not run" '[[ -f "$TMP/safe/CLAUDE.
 new "$TMP/bad" Bad webb; code=$?
 check "an unknown profile stops before anything is created" '[[ $code -ne 0 && ! -e "$TMP/bad" ]]'
 
+models() { grep -oE '\*\*[A-Z][a-z]+ [0-9.]+( Neon)?\*\*' "$1" | sort -u; }
+check "README and model-policy.md name the same model versions" 'diff <(models "$ROOT/README.md") <(models "$ROOT/docs/architecture/model-policy.md")'
+RANKED='(Opus|Sonnet|Haiku|Fable|Astra|Sol) [0-9]+\.[0-9]+|Gemini [0-9]+ Neon'
+check "the README ranking uses the same versions" 'R="$(sed -n "/^### Model ranking/,/^### Who is good/p" "$ROOT/README.md" | grep "^| " | sed "s/equal to Opus [0-9.]*//" | grep -oE "$RANKED" | sort -u)"; [[ -n "$R" && "$R" == "$(models "$ROOT/README.md" | tr -d "*")" ]]'
+check "every file and link README names exists" 'python3 -I "$ROOT/tools/check-readme.py" "$ROOT"'
+
 CLONE="$TMP/clone"; mkdir "$CLONE"; (cd "$ROOT" && tar -cf - --exclude .git --exclude .DS_Store .) | tar -xf - -C "$CLONE"
 HOME="$TMP/home" "$CLONE/tools/new-project.sh" "$CLONE" Cloned web > "$TMP/log" 2>&1; code=$?
 check "a repo made from the template is filled in place" '[[ $code -eq 0 ]] && grep -qF "**Cloned**" "$CLONE/CLAUDE.md" && grep -q "^### Profile: web" "$CLONE/AGENTS.md"'
