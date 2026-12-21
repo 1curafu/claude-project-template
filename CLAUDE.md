@@ -94,12 +94,12 @@ Long form: `docs/architecture/model-policy.md`.
 | Tier | Claude Code | Use it for |
 |---|---|---|
 | **Mechanical** | Sonnet at effort Low | Text, renames, formatting, tiny isolated fixes, simple tests, docs/STATE/roadmap, mutation runs. |
-| **Implementation (default)** | Sonnet at effort High | Components, services, CRUD, forms, validation, tests, multi-file work, scoped refactors. |
+| **Implementation (default)** | Sonnet at effort High (set High explicitly) | Components, services, CRUD, forms, validation, tests, multi-file work, scoped refactors. |
 | **Deep reasoning** | Opus at effort High (set High explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, auth/payment correctness, every pre-PR review. |
 
 **Workers and other vendors** (full roster: `docs/architecture/model-policy.md`): Gemini 4 Neon (Antigravity CLI) = main
-worker for whole branches and an extra reviewer; Codex **Astra 6.3** = Opus 5.5 level or higher (owner, 2026-12-15), for
-hard builds and second opinions; Codex **Sol 6.2** = junior, simplest PRs only; a separate Sonnet 5.5 chat = worker without
+worker for whole branches and an extra reviewer; Codex **Astra 6.3** = Opus 5.5 level or higher (owner, 2026-12-15; not yet compared with 5.6), for
+hard builds and second opinions; Codex **Sol 6.2** = junior, simplest PRs only; a separate Sonnet 5.6 chat = worker without
 sandbox limits; Haiku 5.5 = in-product AI calls only; Fable 5.2 = only with the owner's yes. The Opus review stays mandatory.
 
 - Before every substantive task, state the recommended model + effort + one honest sentence why, once per task. The owner

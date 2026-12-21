@@ -6,7 +6,7 @@ Do not pick the strongest model by reflex, and do not raise effort merely becaus
 | Role | Claude Code | Use it for |
 |---|---|---|
 | Mechanical | Sonnet, effort Low | Text, renames, formatting, localized styling, tiny fixes, simple tests, docs/STATE/roadmap, mutation runs. |
-| Implementation (default) | Sonnet, effort High | Normal and complex implementation in known seams; split big work into reviewed phases instead of changing model. |
+| Implementation (default) | Sonnet, effort High (set explicitly) | Normal and complex implementation in known seams; split big work into reviewed phases instead of changing model. |
 | Deep reasoning | Opus, effort High (set explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, money/auth correctness, pre-PR review. |
 
 ```text
@@ -28,12 +28,12 @@ Names change fast: confirm the current model names before a new project starts.
 
 | Vendor / tool | Model | Level (owner's ranking) | Use it for | Do not use it for |
 |---|---|---|---|---|
-| Anthropic · Claude Code | **Opus 5.5**, effort High (set it; default is Medium) | top tier | Specs, plans, architecture, root-cause debugging, security and money correctness, **every pre-PR review** (fresh subagent), checking a worker's plan and result | Mechanical edits (waste) |
-| Anthropic · Claude Code | **Sonnet 5.5**, effort High | strong | Default implementation; a separate Sonnet chat as a worker run like any other worker (task file, plan, "go") | Specs/plans of risky systems |
-| Anthropic · Claude Code | **Sonnet 5.5**, effort Low | — | Docs, STATE/roadmap, renames, formatting, mutation runs | Anything that needs judgement |
+| Anthropic · Claude Code | **Opus 5.6**, effort High (set it; default is Medium) | top tier | Specs, plans, architecture, root-cause debugging, security and money correctness, **every pre-PR review** (fresh subagent), checking a worker's plan and result | Mechanical edits (waste) |
+| Anthropic · Claude Code | **Sonnet 5.6**, effort High (set it; default is Medium) | strong | Default implementation; a separate Sonnet chat as a worker run like any other worker (task file, plan, "go") | Specs/plans of risky systems |
+| Anthropic · Claude Code | **Sonnet 5.6**, effort Low | — | Docs, STATE/roadmap, renames, formatting, mutation runs | Anything that needs judgement |
 | Anthropic · API | **Haiku 5.5** | cheap | In-product AI calls (tagging, short structured outputs) | Repository work |
-| Anthropic | **Fable 5.2** | above Opus | Only with the owner's yes for a named task (e.g. a security audit) | Routine work |
-| OpenAI · Codex | **Astra 6.3** | **Opus 5.5 level or higher (owner, 2026-12-15)** | Hard whole-PR builds, a second opinion on a spec or plan, a complex worker task; watch the Codex limits and price | Simple tasks (cost) |
+| Anthropic | **Fable 5.2** | twice the price of Opus 5.6, behind it in Anthropic's launch benchmarks (2026-12-21) | Only with the owner's yes for a named task (e.g. a security audit) | Routine work |
+| OpenAI · Codex | **Astra 6.3** | **Opus 5.5 level or higher (owner, 2026-12-15; not yet compared with 5.6)** | Hard whole-PR builds, a second opinion on a spec or plan, a complex worker task; watch the Codex limits and price | Simple tasks (cost) |
 | OpenAI · Codex | **Sol 6.2**, effort high | junior, weakest | Only maximally simple, well-scoped whole PRs (a guard test, a script, a small refactor) | Anything subtle, security, multi-area work |
 | Google · Antigravity CLI | **Gemini 4 Neon** | strong worker | **Main worker**: whole branches from a task file (branch, TDD, commits, gates, e2e, simulator shots, hand-off) through a wrapper that keeps secrets out; **extra independent reviewer** next to Opus (`high` for routine, `xhigh` for risky diffs) | Auth, billing, deletion, migrations, secrets (everything it reads goes to Google); replacing the Opus review |
 
