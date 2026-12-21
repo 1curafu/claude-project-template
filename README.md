@@ -109,29 +109,21 @@ you switch.
 
 ### Model ranking
 
-**By experience** (the template owner, December 2026). This ranking decides, because it comes from real pull requests:
+My own rating next to the independent one from [Artificial Analysis](https://artificialanalysis.ai/) (Intelligence Index v5.1, read 2026-12-21).
 
-| Level | Models | In practice |
+| Model | My rating | Artificial Analysis: at High / at its best effort |
 |---|---|---|
-| **1. Top** | Opus 5.6, Astra 6.3 | Trust them with plans, hard bugs and reviews. Astra was rated equal to Opus 5.5 or better; nobody here has compared it with 5.6 yet. |
-| **2. Strong** | Sonnet 5.6, Gemini 4 Neon | Build whole branches from a good plan. Neon, as a second reviewer, once found two real bugs that two Opus reviews had missed. |
-| **3. Junior** | Sol 6.2 | Only simple, exactly described work. |
-| Not ranked | Fable 5.2, Haiku 5.5 | Fable is rarely used here because of its price. Haiku runs inside products, not on the repository. |
+| Opus 5.6 | **Top.** Plans, hard bugs, every review | **61** / **65** |
+| Astra 6.3 | **Top.** As good as Opus 5.5 or better; I have not compared it with 5.6 | 58 / 61 |
+| Sonnet 5.6 | **Strong.** Builds most of my code | 54 / 59 |
+| Gemini 4 Neon | **Strong.** Great at UI; as a second reviewer it found two real bugs that Opus had missed | 57 / 59 |
+| Sol 6.2 | **Junior.** Only simple, exactly described work | 51 / 54 |
+| Fable 5.2 | Not rated: I rarely use it because of the price | 58 / 62 |
+| Haiku 5.5 | Not rated: it runs inside my product, not on the repository | 26 / 34 |
 
-Models on the same level are not in order. The Claude ratings were made with the 5.5 versions and carried over to 5.6.
-
-**By independent benchmark** ([Artificial Analysis](https://artificialanalysis.ai/), read 2026-12-21, each model at its highest effort):
-
-| Model | Intelligence Index | Terminal-Bench 4.1 (coding) | Cost per index task |
-|---|---|---|---|
-| Opus 5.6 | **65** | **73.2%** | $11.37 |
-| Fable 5.2 | 62 | 61.6% | $32.63 |
-| Astra 6.3 | 61 | 63.6% | $8.06 |
-| Sonnet 5.6 | 59 | 62.6% | $7.82 |
-| Gemini 4 Neon | 59 | 65.2% | $7.52 |
-
-Use the second table to notice a new model, not to choose one. It is a general test at maximum effort; we work at High, on our own code. Sol shows
-the difference: the owner found it weaker than Sonnet in this kind of work, although an earlier index put it higher.
+**My rating decides.** It comes from real pull requests (December 2026); models with the same rating are not in order, and my Claude ratings were made
+with the 5.5 versions. Artificial Analysis is a general test: good for noticing a new model, not for choosing one. Compare the *High* numbers, because that is
+the effort we work at.
 
 ### Who is good at what (checked 2026-12-21)
 

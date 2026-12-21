@@ -35,7 +35,7 @@ check "an unknown profile stops before anything is created" '[[ $code -ne 0 && !
 models() { grep -oE '\*\*[A-Z][a-z]+ [0-9.]+( Neon)?\*\*' "$1" | sort -u; }
 check "README and model-policy.md name the same model versions" 'diff <(models "$ROOT/README.md") <(models "$ROOT/docs/architecture/model-policy.md")'
 RANKED='(Opus|Sonnet|Haiku|Fable|Astra|Sol) [0-9]+\.[0-9]+|Gemini [0-9]+ Neon'
-check "the README ranking uses the same versions" 'R="$(sed -n "/^### Model ranking/,/^### Who is good/p" "$ROOT/README.md" | grep "^| " | sed "s/equal to Opus [0-9.]*//" | grep -oE "$RANKED" | sort -u)"; [[ -n "$R" && "$R" == "$(models "$ROOT/README.md" | tr -d "*")" ]]'
+check "the README ranking uses the same versions" 'R="$(sed -n "/^### Model ranking/,/^### Who is good/p" "$ROOT/README.md" | grep "^| " | cut -d "|" -f 2 | grep -oE "$RANKED" | sort -u)"; [[ -n "$R" && "$R" == "$(models "$ROOT/README.md" | tr -d "*")" ]]'
 check "every file and link README names exists" 'python3 -I "$ROOT/tools/check-readme.py" "$ROOT"'
 
 CLONE="$TMP/clone"; mkdir "$CLONE"; (cd "$ROOT" && tar -cf - --exclude .git --exclude .DS_Store .) | tar -xf - -C "$CLONE"
