@@ -7,13 +7,15 @@ Do not pick the strongest model by reflex, and do not raise effort merely becaus
 |---|---|---|
 | Mechanical | Sonnet, effort Low | Text, renames, formatting, localized styling, tiny fixes, simple tests, docs/STATE/roadmap, mutation runs. |
 | Implementation (default) | Sonnet, effort High (set explicitly) | Normal and complex implementation in known seams; split big work into reviewed phases instead of changing model. |
-| Deep reasoning | Opus, effort High (set explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, money/auth correctness, pre-PR review. |
+| Deep reasoning | Opus, effort High (set explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, money/auth correctness, the pre-PR review of a risky PR. |
 
 ```text
 Mechanical/localized                        → Sonnet Low
 Normal work in established seams            → Sonnet High
 Complex implementation, architecture known  → Sonnet High in reviewed phases
 Hard why/how, architecture, debugging       → Opus High
+Pre-PR review: money, login, deletion, data → Opus High
+Pre-PR review: every other PR               → Opus Medium
 ```
 
 - Model and effort are separate dials: lower effort first, switch model second.
@@ -28,7 +30,7 @@ Names change fast: confirm the current model names before a new project starts. 
 
 | Vendor / tool | Model | Level (owner's ranking) | Use it for | Do not use it for |
 |---|---|---|---|---|
-| Anthropic · Claude Code | **Opus 5.6**, effort High (set it; default is Medium) | top tier | Specs, plans, architecture, root-cause debugging, security and money correctness, **every pre-PR review** (fresh subagent), checking a worker's plan and result | Mechanical edits (waste) |
+| Anthropic · Claude Code | **Opus 5.6**, effort High (set it; default is Medium) | top tier | Specs, plans, architecture, root-cause debugging, security and money correctness, **every pre-PR review** (fresh subagent; Medium for ordinary PRs, High for risky ones), checking a worker's plan and result | Mechanical edits (waste) |
 | Anthropic · Claude Code | **Sonnet 5.6**, effort High (set it; default is Medium) | strong | Default implementation and default worker (owner, 2026-12-19); a separate Sonnet chat as a worker run like any other worker (task file, plan, "go") | Specs/plans of risky systems |
 | Anthropic · Claude Code | **Sonnet 5.6**, effort Low | — | Docs, STATE/roadmap, renames, formatting, mutation runs | Anything that needs judgement |
 | Anthropic · API | **Haiku 5.5** | cheap | In-product AI calls (tagging, short structured outputs) | Repository work |

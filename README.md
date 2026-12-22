@@ -89,12 +89,12 @@ There are two separate dials. **Model** is how capable it is. **Effort** is how 
 | Write a spec or a plan, choose an architecture | Opus | High |
 | Find out *why* something breaks; races, cache, state | Opus | High |
 | Login, payments, deletion, migrations, security | Opus | High |
-| Review before a pull request | Opus, in a fresh context | High |
+| Review before a pull request | Opus, in a fresh context | Medium; High for login, payments, deletion, security, database |
 
 One question decides it: **is the hard part knowing what to do, or doing it?** Knowing → Opus. Doing → Sonnet.
 
 Example, "add a coupon field to checkout": Opus High writes the plan, because money is involved. Sonnet High builds it from the plan.
-Opus High reviews it. Sonnet Low updates the docs.
+Opus High reviews it, again because of the money. Sonnet Low updates the docs.
 
 ### Switch in Claude Code
 
@@ -104,7 +104,7 @@ Opus High reviews it. Sonnet Low updates the docs.
 claude --model sonnet --effort high     when you start one
 ```
 
-Set High yourself: Sonnet 5.6 and Opus 5.6 both start at Medium. Claude says at the start of each task which model and effort fit and why;
+Set High yourself for everything but an ordinary review: Sonnet 5.6 and Opus 5.6 both start at Medium. Claude says at the start of each task which model and effort fit and why;
 you switch.
 
 ### Model ranking
@@ -149,7 +149,16 @@ The full table with the owner's ranking is `docs/architecture/model-policy.md`. 
 | Opus 5.6 Medium | 74 / 84 | $4.50 |
 | Opus 5.6 Low | 68 / 91 | $4.20 |
 
-So code stays on Sonnet High. Sonnet Medium is fine for small, clearly described jobs. Opus High against Medium for plans and reviews was not tested.
+So code stays on Sonnet High. Sonnet Medium is fine for small, clearly described jobs.
+
+Then Opus 5.6 reviewed three finished pull requests again, at High and at Medium (one run each), graded against the bugs already known:
+
+| Review | Serious bugs found (of 7) | Minor bugs found (of 16) | Cost of all three at API prices |
+|---|---|---|---|
+| **Opus 5.6 Medium** | 4 | 9 | $6.15 |
+| Opus 5.6 High | 4 | 6 | $8.06 |
+
+So ordinary reviews run at Medium. No pull request about login, payments or deletion was in that test, so those stay at High. Specs and plans were not tested.
 
 ### Spend less without losing quality
 

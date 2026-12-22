@@ -61,7 +61,8 @@ HTML artifacts; repo docs and PR text stay markdown.
 Before EVERY behaviour-changing PR (not a docs-only or copy-only PR), after the gates and the mutation run, start ONE
 fresh-context reviewer subagent — the author's own review misses what a fresh reader catches:
 
-- **Model:** `model: "opus"`, `effort: "high"`.
+- **Model:** `model: "opus"`; `effort: "high"` for billing, deletion, auth/security, database and user-data writes (the PRs of the full mutation tier),
+  `effort: "medium"` for every other PR.
 - **Give it:** the branch diff as a file (`git diff <base>...HEAD`), the spec and plan paths, `AGENTS.md`, `CLAUDE.md`, the
   `docs/architecture/` file for every area the diff touches, the plan's `Ruling:` lines and the boundary producers/consumers to read.
 - **Ask for:** findings ranked Critical / Important / Minor, each with `file:line` and a concrete failure scenario, verified
@@ -86,7 +87,10 @@ secrets) stay with Claude unless the owner opens them. One agent edits the folde
   work is finished (check no run is queued first).
 - **Tracker** ({{TRACKER}}): Claude moves an issue to In Progress when its branch starts; In Review and Done are the owner's.
 - **Merge** only after every check passes; merges and production steps are the owner's unless they say otherwise.
-- **Skills on demand:** spec → plan → TDD (`superpowers`), UI critique, research, cleanup passes. Use the project's own skills first.
+- **Skills on demand:** spec → plan → TDD (`superpowers`), UI critique, research, cleanup passes. Use the project's own skills first. Call a skill
+  when it clearly fits the task, or when the owner or a rule names it: a question, a lookup, a small fix or a doc edit needs no skill check, whatever a plugin's start-up text says.
+- **New visual work:** Opus 5.6 keeps visuals simple unless asked. For a prototype, page or illustration made from scratch, put the line `Make visuals look better.` in the
+  request or the worker's task file (about 15-40 % more output tokens). Never when building from an approved design: that is copied exactly.
 
 ## Model & effort policy
 
@@ -97,7 +101,7 @@ Long form: `docs/architecture/model-policy.md`.
 |---|---|---|
 | **Mechanical** | Sonnet at effort Low | Text, renames, formatting, tiny isolated fixes, simple tests, docs/STATE/roadmap, mutation runs. |
 | **Implementation (default)** | Sonnet at effort High (set High explicitly) | Components, services, CRUD, forms, validation, tests, multi-file work, scoped refactors. |
-| **Deep reasoning** | Opus at effort High (set High explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, auth/payment correctness, every pre-PR review. |
+| **Deep reasoning** | Opus at effort High (set High explicitly) | Specs, plans, architecture, root-cause debugging, races, cache/state sync, security, auth/payment correctness, the pre-PR review of a risky PR (ordinary PRs: Opus at Medium). |
 
 Model versions, other vendors and who is good at what live in ONE place: the roster in `docs/architecture/model-policy.md`.
 
